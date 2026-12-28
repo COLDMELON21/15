@@ -418,7 +418,7 @@
     >
         <i id="music-icon" class="fa-solid fa-music text-lg"></i>
     </button>
-    <div id="youtube-player" class="hidden"></div>
+    <div id="youtube-player" class="fixed bottom-0 right-0 w-px h-px opacity-0 pointer-events-none overflow-hidden"></div>
 
     <!-- MODAL: LOGIN DE ADMINISTRADOR -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -769,14 +769,15 @@
                 setTimeout(() => overlay.remove(), 750);
             }
             if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.unMute();
                 ytPlayer.playVideo();
             }
         }
 
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player('youtube-player', {
-                height: '0',
-                width: '0',
+                height: '1',
+                width: '1',
                 videoId: 'av64x78r-HM',
                 playerVars: {
                     autoplay: 0,
@@ -788,6 +789,7 @@
                 events: {
                     onReady: (event) => {
                         if (userInteracted) {
+                            event.target.unMute();
                             event.target.playVideo();
                         }
                     },
