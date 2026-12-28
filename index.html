@@ -500,10 +500,7 @@
         // Pega aquí la URL de tu Google Apps Script (termina en /exec)
         const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwIVvapI55xV92Qmn7c8De8MWDhH8rFW-m-KVHZOImtJHv8_8HguhbE0xslQ8_reza-/exec";
 
-        let guestList = [
-            { id: 1, firstName: "Carlos", lastName: "Mendoza", attending: "Sí", guests: 2, date: "28/12/2026" },
-            { id: 2, firstName: "Lucía", lastName: "Fernández", attending: "Sí", guests: 1, date: "28/12/2026" }
-        ];
+        let guestList = [];
         const ADMIN_PIN = "2027";
 
         // ==========================================
@@ -598,7 +595,7 @@
                     await fetch(GOOGLE_SHEET_URL, {
                         method: 'POST',
                         mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(newRecord)
                     });
                 } catch (err) {
@@ -690,20 +687,19 @@
                 const badgeClass = item.attending === 'Sí' 
                     ? 'bg-sage-light text-sage' 
                     : 'bg-pink-50 text-blush';
+                const badgeText = item.attending === 'Sí' ? 'Asiste' : 'No asiste';
 
                 tr.innerHTML = `
-                    <td class="py-3 pr-2">
+                    <td class="py-2.5 pr-2">
                         <div class="font-medium text-charcoal">${item.firstName} ${item.lastName}</div>
-                        <div class="text-[10px] text-gray-400">${item.date}</div>
+                        <div class="text-[10px] text-charcoal/50">${item.date || ''}</div>
                     </td>
-                    <td class="py-3 text-center">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeClass}">
-                            ${item.attending}
-                        </span>
+                    <td class="py-2.5 text-center">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeClass}">${badgeText}</span>
                     </td>
-                    <td class="py-3 text-center font-medium text-charcoal/80">${item.guests}</td>
-                    <td class="py-3 text-right">
-                        <button onclick="deleteGuest(${item.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition" title="Eliminar">
+                    <td class="py-2.5 text-center font-medium text-charcoal">${item.guests || 0}</td>
+                    <td class="py-2.5 text-right">
+                        <button onclick="deleteGuest(${item.id})" class="text-charcoal/40 hover:text-red-500 transition p-1" title="Eliminar">
                             <i class="fa-regular fa-trash-can"></i>
                         </button>
                     </td>
@@ -714,6 +710,23 @@
 
         function deleteGuest(id) {
             guestList = guestList.filter(g => g.id !== id);
+            renderAdminTable();
+        }
+
+        async function loadGuestsFromSheet() {
+            const emptyMsg = document.getElementById('admin-empty-msg');
+            emptyMsg.textContent = 'Cargando lista desde Google Sheets...';
+            emptyMsg.classList.remove('hidden');
+            try {
+                const res = await fetch(GOOGLE_SHEET_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    guestList = Array.isArray(data) ? data.reverse() : [];
+                }
+            } catch (err) {
+                console.error('Error al cargar invitados:', err);
+            }
+            emptyMsg.textContent = 'No se encontraron registros.';
             renderAdminTable();
         }
 
