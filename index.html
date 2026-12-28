@@ -151,6 +151,30 @@
 </head>
 <body class="font-sans antialiased">
 
+    <!-- PANTALLA DE BIENVENIDA (Permite activar la música automáticamente al entrar) -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700" style="background: linear-gradient(135deg, #FAF6EE 0%, #E7EFEA 50%, #F9ECF1 100%);">
+        <div class="max-w-sm w-full bg-white/75 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-gold/30">
+            <div class="gold-divider mb-3">
+                <i class="fa-solid fa-crown text-gold text-sm"></i>
+            </div>
+            <p class="font-display text-[10px] uppercase tracking-[0.28em] text-sage font-semibold mb-2">Mis XV Años</p>
+            <h1 class="font-script text-5xl sm:text-6xl text-gold mb-1 leading-tight">Andrea Carolina</h1>
+            <p class="font-display text-[11px] uppercase tracking-[0.22em] text-charcoal/70 mb-6">Morales Espinoza</p>
+            
+            <button 
+                type="button" 
+                onclick="enterInvitation()"
+                class="w-full btn-shimmer text-white font-display font-semibold py-3.5 px-6 rounded-full shadow-md text-xs tracking-[0.2em] uppercase flex items-center justify-center gap-2"
+            >
+                <i class="fa-regular fa-envelope-open text-sm"></i>
+                <span>Abrir Invitación</span>
+            </button>
+            <p class="font-serif text-xs text-charcoal/60 italic mt-4">
+                <i class="fa-solid fa-music text-gold/70 mr-1"></i> Toca para entrar con música
+            </p>
+        </div>
+    </div>
+
     <!-- Contenedor Principal (Estilo revista vertical optimizada para celular) -->
     <main class="invitation-shell min-h-screen overflow-hidden">
 
@@ -737,13 +761,25 @@
         let isMusicPlaying = false;
         let userInteracted = false;
 
+        function enterInvitation() {
+            userInteracted = true;
+            const overlay = document.getElementById('welcome-overlay');
+            if (overlay) {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => overlay.remove(), 750);
+            }
+            if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+            }
+        }
+
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player('youtube-player', {
                 height: '0',
                 width: '0',
                 videoId: 'av64x78r-HM',
                 playerVars: {
-                    autoplay: 1,
+                    autoplay: 0,
                     loop: 1,
                     playlist: 'av64x78r-HM',
                     controls: 0,
@@ -751,7 +787,9 @@
                 },
                 events: {
                     onReady: (event) => {
-                        event.target.playVideo();
+                        if (userInteracted) {
+                            event.target.playVideo();
+                        }
                     },
                     onStateChange: (event) => {
                         const icon = document.getElementById('music-icon');
@@ -772,17 +810,6 @@
                 }
             });
         }
-
-        // Si el navegador del celular bloquea el autoplay inicial,
-        // iniciar la música automáticamente en el primer toque o clic
-        function tryAutoPlayOnInteraction() {
-            if (!userInteracted && ytPlayer && typeof ytPlayer.playVideo === 'function' && !isMusicPlaying) {
-                userInteracted = true;
-                ytPlayer.playVideo();
-            }
-        }
-        document.addEventListener('click', tryAutoPlayOnInteraction, { once: true });
-        document.addEventListener('touchstart', tryAutoPlayOnInteraction, { once: true });
 
         function toggleMusic() {
             if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
