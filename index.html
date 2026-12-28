@@ -325,14 +325,7 @@
                         <i class="fa-solid fa-check"></i>
                     </div>
                     <h3 class="font-serif text-2xl font-bold text-charcoal mb-1">¡Gracias por confirmar!</h3>
-                    <p id="rsvp-success-msg" class="text-sm text-charcoal/80 mb-4"></p>
-                    <button 
-                        type="button" 
-                        onclick="resetForm()" 
-                        class="text-xs text-gold-dark underline font-medium hover:text-gold"
-                    >
-                        Registrar a otra persona
-                    </button>
+                    <p id="rsvp-success-msg" class="text-sm text-charcoal/80"></p>
                 </div>
 
                 <!-- Formulario -->
@@ -651,9 +644,9 @@
             const enteredPin = document.getElementById('admin-pin').value;
             if (enteredPin === ADMIN_PIN) {
                 closeAdminModal();
-                renderAdminTable();
                 document.getElementById('admin-panel-modal').classList.remove('hidden');
                 document.getElementById('admin-panel-modal').classList.add('flex');
+                loadGuestsFromSheet();
             } else {
                 document.getElementById('pin-error').classList.remove('hidden');
             }
