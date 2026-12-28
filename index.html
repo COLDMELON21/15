@@ -405,15 +405,15 @@
                 <i class="fa-solid fa-key"></i>
             </div>
             <h3 class="font-serif text-2xl font-bold text-charcoal mb-1">Panel Admin</h3>
-            <p class="text-xs text-charcoal/60 mb-4">Ingresa el PIN para ver la lista (Demo: <strong>2027</strong>)</p>
+            <p class="text-xs text-charcoal/60 mb-4">Ingresa la contraseña para ver la lista</p>
             <input 
                 type="password" 
                 id="admin-pin" 
-                placeholder="••••" 
-                maxlength="6"
-                class="w-full text-center text-xl tracking-widest px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-gold mb-2"
+                placeholder="••••••••••" 
+                maxlength="20"
+                class="w-full text-center text-lg tracking-widest px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:border-gold mb-2"
             >
-            <p id="pin-error" class="text-xs text-red-500 hidden mb-3">PIN incorrecto. Intenta con 2027.</p>
+            <p id="pin-error" class="text-xs text-red-500 hidden mb-3">Contraseña incorrecta.</p>
             <div class="flex gap-2 mt-3">
                 <button onclick="closeAdminModal()" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm text-charcoal/70 hover:bg-gray-50">Cancelar</button>
                 <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-gold text-white text-sm font-medium hover:bg-gold-dark">Entrar</button>
@@ -501,7 +501,7 @@
         const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwIVvapI55xV92Qmn7c8De8MWDhH8rFW-m-KVHZOImtJHv8_8HguhbE0xslQ8_reza-/exec";
 
         let guestList = [];
-        const ADMIN_PIN = "2027";
+        const ADMIN_PIN = "Jimena2020";
 
         // ==========================================
         // 2. ANIMACIONES DE APARICIÓN AL HACER SCROLL
